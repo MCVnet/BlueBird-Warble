@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>BlueBirdWarble</string>
+<key>CFBundleIdentifier</key><string>de.mcvnet.BlueBirdWarble</string>
+<key>CFBundleName</key><string>BlueBird Warble</string>
+<key>CFBundleDisplayName</key><string>BlueBird Warble</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>0.4</string>
+<key>LSUIElement</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>BlueBird Warble nimmt deine Stimme für lokale Diktate und Besprechungen auf.</string>
+<key>NSAudioCaptureUsageDescription</key><string>BlueBird Warble nimmt den Ton von Anrufen und Besprechungen auf, um sie lokal zu transkribieren.</string>
+<key>SuiteName</key><string>BlueBird - Tool Suite</string>
+<key>SuiteModuleName</key><string>BlueBird - Warble</string>
+<key>SuiteSymbol</key><string>waveform</string>
+<key>SuiteAccent</key><string>2871C7</string>
+</dict></plist>
