@@ -1,27 +1,57 @@
-# BlueBird Warble 0.4
+<img src="docs/images/logo.png" width="104" alt="BlueBird-Warble-Logo">
 
-BlueBird Warble transkribiert Diktate, Besprechungen und Audiodateien lokal auf dem Mac. Die Menüleisten-App gehört zur BlueBird Tool Suite und unterstützt die fünf Farbschemata der Suite.
+# BlueBird Warble
 
-## Installation
+BlueBird Warble transkribiert Sprache lokal auf dem Mac. Die Menüleisten-App unterstützt Diktate, Besprechungen und vorhandene Audiodateien.
 
-[DMG für Apple Silicon herunterladen](https://github.com/MCVnet/BlueBird-Warble/releases/download/v0.4/BlueBird-Warble-0.4-macos-arm64.dmg), öffnen und BlueBird Warble nach Programme ziehen. Dieser Build setzt macOS 27.2 oder neuer voraus. Er ist ad hoc signiert und nicht von Apple notarisiert. macOS kann den Start blockieren. Die SHA-256-Prüfsumme steht im Release.
+**macOS 27.2 oder neuer · Apple Silicon**
 
-Für Diktate wird das Mikrofon benötigt, für das Einfügen in andere Apps die Bedienungshilfen. Besprechungen mit Systemton benötigen zusätzlich die Audiofreigabe. Die Tastenkürzel sind in der App einstellbar.
+[Aktuelle Version herunterladen](https://github.com/MCVnet/BlueBird-Warble/releases/latest) · [Änderungsindex](CHANGELOG.md) · [Probleme melden](https://github.com/MCVnet/BlueBird-Warble/issues)
 
-Whisper Base ist enthalten. Weitere Modelle können separat geladen werden. Die Textüberarbeitung mit Apple Intelligence setzt dessen Verfügbarkeit voraus.
+## Wichtigste Funktionen
 
-## BlueBird Launcher
+### Diktieren und Text einfügen
 
-Der [Launcher](https://github.com/MCVnet/BlueBird-Launcher) verwendet die öffentliche Release-Quelle `MCVnet/BlueBird-Warble`. Bei älteren Versionen kann sie in den App-Details eingetragen werden.
+Starte und stoppe ein Diktat per globalem Kurzbefehl. Mit freigegebenen Bedienungshilfen kannst du den fertigen Text in der aktiven App einfügen. Sprache, Modell und Kurzbefehle lassen sich festlegen.
 
-## Lokaler Build
+### Besprechungen aufnehmen und transkribieren
 
-Die Swift-Quellen und die verwendeten Suite-Komponenten sind im Repository enthalten. Zum Bauen auf Apple Silicon werden die macOS Command Line Tools und die Laufzeitdateien aus dem veröffentlichten DMG benötigt. Bei eingehängtem Image im Projektordner ausführen:
+Zeichne mit Freigabe Mikrofon und optional Systemton auf. Öffne das Transkript im Verlauf, um zum Text und zu Zeitmarken zurückzukehren. Abhängig vom Modell und der Aufnahme stehen Sprecherinformationen zur Verfügung.
+
+### Audiodateien in Text umwandeln
+
+Öffne Audio aus einer vorhandenen Datei und starte die lokale Transkription. Für Dateien kannst du ein eigenes Modell auswählen.
+
+### Modelle, Verlauf und Kurzbefehle
+
+Whisper Base ist enthalten. Weitere Modelle lassen sich getrennt herunterladen. Der Verlauf sammelt gespeicherte Ergebnisse. Die optionale Textüberarbeitung hängt von der Verfügbarkeit von Apple Intelligence ab.
+
+## Installation und erste Schritte
+
+1. Wähle bei **BlueBird Warble** im [BlueBird Launcher](https://github.com/MCVnet/BlueBird-Launcher) **Installieren**. Alternativ lade das arm64-DMG in den [GitHub Releases](https://github.com/MCVnet/BlueBird-Warble/releases/latest) und ziehe die App nach **Programme**.
+2. Öffne Warble in der Menüleiste und lege den Diktat-Kurzbefehl fest. Gib bei der ersten Nutzung das Mikrofon frei.
+3. Aktiviere Bedienungshilfen nur, wenn Warble Text in andere Apps einsetzen soll. Systemton benötigt eine separate macOS-Freigabe.
+
+Warble arbeitet bei der Transkription mit lokalen Modellen. Das Downloads-Repo enthält die App und Release-Hinweise. Die Build-Anleitung und die Lizenzen der eingebundenen Komponenten findest du weiter unten beziehungsweise in den Ressourcen des App-Bundles.
+
+## Screenshots
+
+![Warble-Diktat mit einem Beispieltext](docs/images/dictation.png)
+
+![Warble-Besprechungen und gespeichertes Transkript](docs/images/meetings.png)
+
+![Warble-Transkription für Audiodateien](docs/images/files.png)
+
+## BlueBird Suite
+
+[BlueBird Launcher](https://github.com/MCVnet/BlueBird-Launcher) · [BlueBird Folder](https://github.com/MCVnet/BlueBird-Folder) · [BlueBird Sync](https://github.com/MCVnet/BlueBird-Sync)
+
+## Lokal bauen
+
+Die Swift-Quellen und die gemeinsamen Suite-Komponenten sind im Repository enthalten. Der Build benötigt die macOS Command Line Tools und die Laufzeitressourcen des ausgelieferten App-Bundles.
 
 ```bash
-./build.sh "/Volumes/BlueBird Warble 0.4/BlueBird Warble.app/Contents"
+./build.sh "/Pfad/zu/BlueBird Warble.app/Contents"
 ```
 
-Der Build übernimmt die Ressourcen und die drei ausführbaren Helfer aus dem angegebenen Ordner. Alternativ können diese unter Runtime/Resources und Runtime/MacOS bereitgestellt werden. Das Ergebnis liegt unter dist. Tools/package.sh nimmt denselben Parameter entgegen und erzeugt das DMG samt Prüfsumme.
-
-Die Lizenzen für Whisper, whisper.cpp, llama.cpp und FluidAudio liegen in Contents/Resources der App.
+Alternativ können die Laufzeitdateien unter `Runtime/Resources` und `Runtime/MacOS` bereitgestellt werden. Das Ergebnis liegt unter `dist/`.

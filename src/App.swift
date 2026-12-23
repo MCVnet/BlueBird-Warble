@@ -171,7 +171,12 @@ final class KeyPanel: NSPanel {
     /// Shows the app with its logo in the Dock (regular app) or only in the menu bar.
     func applyDockPolicy() {
         NSApp.setActivationPolicy(showInDock ? .regular : .accessory)
-        if showInDock, let icon = NSImage(contentsOf: Paths.resources.appendingPathComponent("AppIcon.icns")) { NSApp.applicationIconImage = icon }
+        guard showInDock,
+              let filename = Bundle.main.object(forInfoDictionaryKey: "CFBundleIconFile") as? String else { return }
+        let resource = filename.hasSuffix(".icns") ? filename : "\(filename).icns"
+        if let icon = NSImage(contentsOf: Paths.resources.appendingPathComponent(resource)) {
+            NSApp.applicationIconImage = icon
+        }
     }
 
     func usable(_ id: String) -> ASRModel {
