@@ -2,6 +2,12 @@
 
 Die Versionsnummern verlinken auf die jeweiligen GitHub-Releases mit Download und Prüfnachweis.
 
+## [0.4.3](https://github.com/MCVnet/BlueBird-Warble/releases/tag/v0.4.3)
+
+- Warble verwendet im Dock das violette BlueBird-Symbol aus der App.
+- Das monochrome Wellenform-Symbol und die besonderen Statusanzeigen in der Menüleiste bleiben erhalten.
+- Apple-Silicon-DMG mit Developer-ID-Signatur und Apple-Notarisierung.
+
 ## [0.4.2](https://github.com/MCVnet/BlueBird-Warble/releases/tag/v0.4.2)
 
 - Das Warble-App-Icon enthält korrigierte Darstellungen für kleine Größen.
