@@ -12,6 +12,8 @@ swiftc -O -swift-version 5 -parse-as-library -I .build -L .build -lSuiteDesign -
 app="${OUTPUT_DIR:-dist}/BlueBird Warble.app"
 mkdir -p "$app/Contents/MacOS"
 ditto "$base/Resources" "$app/Contents/Resources"
+install -m 644 Resources/AppIcon.icns "$app/Contents/Resources/WarbleAppIcon.icns"
+install -m 644 Resources/MenuIcon.png "$app/Contents/Resources/MenuIcon.png"
 for helper in diktat-engine llama-mtmd-cli whisper-cli; do
     cp "$base/MacOS/$helper" "$app/Contents/MacOS/"
 done

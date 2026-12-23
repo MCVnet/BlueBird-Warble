@@ -106,6 +106,13 @@ final class KeyPanel: NSPanel {
 }
 
 @MainActor final class Studio: NSObject, ObservableObject, NSApplicationDelegate, NSMenuDelegate {
+    private static let idleStatusIcon: NSImage? = {
+        guard let icon = NSImage(contentsOf: Paths.resources.appendingPathComponent("MenuIcon.png")) else { return nil }
+        icon.size = NSSize(width: 18, height: 18)
+        icon.isTemplate = true
+        icon.accessibilityDescription = appName
+        return icon
+    }()
     static let shared = Studio()
 
     @Published var page: Page = .dictation
@@ -287,11 +294,8 @@ final class KeyPanel: NSPanel {
     func updateStatusIcon() {
         guard let button = item?.button else { return }
         let symbol = phase == .idle ? (busy ? "ellipsis.circle" : "waveform") : "record.circle"
-        if phase == .idle && !busy, let bird = NSImage(contentsOf: Paths.resources.appendingPathComponent("MenuIcon.png")) {
-            bird.size = NSSize(width: 18, height: 18)
-            bird.isTemplate = true
-            bird.accessibilityDescription = appName
-            button.image = bird
+        if phase == .idle && !busy, let icon = Self.idleStatusIcon {
+            button.image = icon
         } else {
             button.image = NSImage(systemSymbolName: symbol, accessibilityDescription: appName)
         }
