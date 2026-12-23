@@ -19,13 +19,18 @@ jobs:
           image=BlueBird-Warble-0.4.3-macos-arm64.dmg
           digest=cc3df90b6931e94bcf5a6b3f2bb156860b5c923b2c83563410944c6a982f9d83
           cd "$(mktemp -d)"
-          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern 'Warble-0.4.3-transfer-a[a-e]'
-          cat Warble-0.4.3-transfer-aa Warble-0.4.3-transfer-ab Warble-0.4.3-transfer-ac Warble-0.4.3-transfer-ad Warble-0.4.3-transfer-ae > "$image"
+          gh release download v0.4.2 --repo "$GITHUB_REPOSITORY" --pattern BlueBird-Warble-0.4.2-macos-arm64.dmg
+          mv BlueBird-Warble-0.4.2-macos-arm64.dmg payload.dmg
+          printf "%s  %s\n" 7dece708fd73141c23115ef69651a06bd5dbe1203fb92cec53b8c0d83a750edc payload.dmg | shasum -c
+          patch=Warble-0.4.3-transfer.patch.gz
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$patch"
+          printf "%s  %s\n" 0fccc2ebfec2ff88e1a3873c726f53a36768bbe7de57bbf8fd3cad0188530ac0 "$patch" | shasum -c
+          gzip -dc "$patch" | git apply --binary -p2
+          mv payload.dmg "$image"
           printf '%s  %s\n' "$digest" "$image" > "$image.sha256"
           shasum -c "$image.sha256"
           gh release upload "$tag" "$image" "$image.sha256" --repo "$GITHUB_REPOSITORY"
           gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" | jq -e --arg name "$image" --arg digest "sha256:$digest" 'any(.assets[]; .name == $name and .state == "uploaded" and .digest == $digest)'
-          for part in Warble-0.4.3-transfer-a[a-e]; do
-            gh release delete-asset "$tag" "$part" --repo "$GITHUB_REPOSITORY" --yes
-          done
+          gh release delete-asset "$tag" "$patch" --repo "$GITHUB_REPOSITORY" --yes
+          gh release delete-asset "$tag" Warble-0.4.3-transfer-aa --repo "$GITHUB_REPOSITORY" --yes
           gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --prerelease=false --latest
