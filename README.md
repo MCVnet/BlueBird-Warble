@@ -54,4 +54,4 @@ Die Swift-Quellen und die gemeinsamen Suite-Komponenten sind im Repository entha
 ./build.sh "/Pfad/zu/BlueBird Warble.app/Contents"
 ```
 
-Alternativ können die Laufzeitdateien unter `Runtime/Resources` und `Runtime/MacOS` bereitgestellt werden. Das Ergebnis liegt unter `dist/`.
+Alternativ können die Laufzeitdateien unter `Runtime/Resources` und `Runtime/MacOS` bereitgestellt werden. Das Ergebnis liegt unter `dist/`. Der Build prüft die signierte Mikrofonberechtigung der Haupt-App und schließt sie für die drei Hilfsprogramme aus. Für eine zusätzliche Prüfung der App im eingehängten DMG verwende `./Tools/check-audio.sh "/Volumes/BlueBird Warble/BlueBird Warble.app"`.

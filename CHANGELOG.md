@@ -2,6 +2,14 @@
 
 Die Versionsnummern verlinken auf die jeweiligen GitHub-Releases mit Download und Prüfnachweis.
 
+## [0.4.4](https://github.com/MCVnet/BlueBird-Warble/releases/tag/v0.4.4)
+
+Warble 0.4.4 behebt einen Fehler, der den Mikrofonzugriff bei Diktaten und Besprechungen verhindern konnte. Die signierte App enthält jetzt die erforderliche Audioeingabe-Berechtigung. Der Build prüft diese Berechtigung automatisch.
+
+**Nach dem Update** Warble vollständig beenden und aus „Programme“ neu öffnen. Falls macOS nach dem Mikrofonzugriff fragt, diesen erlauben. Bei einer früheren Ablehnung lässt sich die Freigabe unter Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon ändern.
+
+Für Apple Silicon ab macOS 27.2 · Build 8 · Mit Developer ID signiert und von Apple notarisiert. Die SHA-256-Prüfsumme steht als separate Datei bereit.
+
 ## [0.4.3](https://github.com/MCVnet/BlueBird-Warble/releases/tag/v0.4.3)
 
 - Warble verwendet im Dock das violette BlueBird-Symbol aus der App.
